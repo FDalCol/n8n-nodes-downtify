@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-downtify",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n community nodes for Downtify: download links from Spotify, Deezer, YouTube Music and SoundCloud, read the queue, library, playlist monitor and podcasts, with a polling trigger.",
 	"license": "MIT",
 	"homepage": "https://github.com/FDalCol/n8n-nodes-downtify#readme",

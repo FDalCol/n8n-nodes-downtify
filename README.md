@@ -16,23 +16,22 @@ From npm: Settings → Community Nodes → Install → `n8n-nodes-downtify`.
 
 ### Manual installation (Docker)
 
-1. Copy the package file into the container (here named `n8n`):
+1. Install the package in `~/.n8n/nodes` inside the container (here named `n8n`):
 
 ```bash
-docker cp n8n-nodes-downtify-0.1.0.tgz n8n:/tmp/
+docker exec -it n8n sh -c "mkdir -p ~/.n8n/nodes && cd ~/.n8n/nodes && npm install --legacy-peer-deps n8n-nodes-downtify"
 ```
 
-2. Install it in `~/.n8n/nodes`:
-
-```bash
-docker exec -it n8n sh -c "mkdir -p ~/.n8n/nodes && cd ~/.n8n/nodes && npm install --legacy-peer-deps /tmp/n8n-nodes-downtify-0.1.0.tgz"
-```
-
-3. Restart n8n:
+2. Restart n8n:
 
 ```bash
 docker restart n8n
 ```
+
+If the container has no internet access, run `npm pack n8n-nodes-downtify` on another computer.
+It downloads `n8n-nodes-downtify-<version>.tgz`. Copy that file into the container with
+`docker cp`, for example to `/tmp/`, and pass its path to `npm install` instead of the package
+name.
 
 ## Credentials
 
